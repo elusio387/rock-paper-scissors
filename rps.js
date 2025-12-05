@@ -1,9 +1,11 @@
-//Rock Paper Scissors//
+//ROCK PAPER SCISSORS - THEODINPROJECT//
 
 
 function getComputerChoice() 
 {
+    //Initialise a variable that take a random number//
     const rand = Math.random();
+    //Use conditional statements to return either rock, paper or scissors depending on the number//
     if (rand < 0.33) {
         return ("Rock");
     }
@@ -18,72 +20,75 @@ function getComputerChoice()
 
 function getHumanChoice() 
 {
+    //Make user input their selection from either rock, paper or scissors//
     return string = prompt("Please enter Rock, Paper or Scissors: "); 
 }   
 
 
-let humanScore = 0;
+//initialize score variables//
+let humanScore = 0; 
 let computerScore = 0; 
 
 
+//Take two parameters for playRound to take user and computer choices as arguments// 
 function playRound(humanChoice, computerChoice)
 {
-
-    if ((humanChoice == "Rock") && (computerChoice == "Scissors")) {
-        alert("Player wins!");
-        humanScore = humanScore + 1; 
-    }
-    else if ((humanChoice == "Paper") && (computerChoice == "Scissors")) { 
-        alert("Player loses!");
-        computerScore = computerScore + 1; 
-    }
-    else if ((humanChoice == "Scissors") && (computerChoice == "Rock")) {
-        alert("Player loses!");
-        computerScore = computerScore + 1;
-    }
-    else if ((computerChoice == "Paper") && (humanChoice == "Rock")) {
-        alert("Player wins!"); 
-        humanScore = humanScore + 1;
-    }
-    else if ((computerChoice == "Scissors") && (humanChoice == "Rock")) {
-        alert("Player wins!"); 
-        humanScore = humanScore + 1; 
-    }
-    else if ((computerChoice == "Rock") && (humanChoice == "Paper")) {
-        alert("Player loses!");
-        computerScore = computerScore + 1;
-    }
-    else if (humanChoice == computerChoice) {
-        alert("It's a tie!");
-    }
-    else {
-        alert("Try again!");
-    }
+    if (humanChoice === computerChoice) {
+            alert("It's a tie!");
+        } else if (humanChoice === "Scissors" && computerChoice === "Paper") {
+            alert("User wins!");
+            humanScore++ 
+        } else if (humanChoice === "Scissors" && computerChoice === "Rock") {
+            alert("Computer wins!");
+            computerScore++
+        } else if (humanChoice === "Paper" && computerChoice === "Scissors") {
+            alert("Computer wins!");
+            computerScore++
+        } else if (humanChoice === "Paper" && computerChoice === "Rock") {
+            alert("User wins!");
+            humanScore++
+        } else if (humanChoice === "Rock" && computerChoice === "Scissors") {
+            alert("User wins!");
+            humanScore++
+        } else if (humanChoice === "Rock" && computerChoice === "Paper") {
+            alert("Computer wins!");
+            computerScore++
+        } else {
+            alert("Try again");
+        } 
 }
 
+
+//Get the choices from user & computer function and store them in variables//
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 
+//Play the round with the new variables as arguments//
+playRound(humanSelection, computerSelection);
+
+
+//Write a new variable that calls playRound to play 5 times// 
+//Increment user or computer score by 1 or 0 if tie every round//
+//Once 5 rounds are finished determine who the winner is// 
+
 function playGame() 
 {
-    let i; 
-
-    for (i = 1; i <= 5; i++) {
-        playRound();
-    }
-
-    if((i = 5) && (computerScore > humanScore))
-    {
-        alert("Computer wins the game!");
-    }
-    else if ((i = 5) && (humanScore > computerScore)) 
-    {
-        alert("Player wins the game!");
+    for (let i = 0; i < 5; i++); 
+    { 
+        return playRound(); 
     }
 }
 
-let output = playGame(humanSelection, computerSelection); 
+    
 
-console.log(output);
+
+
+
+
+
+
+
+
+
 
